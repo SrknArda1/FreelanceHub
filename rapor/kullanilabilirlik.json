@@ -1,0 +1,18 @@
+{
+  "_aciklama": "3 kişiyle kullanılabilirlik testini yaptıktan sonra bu dosyayı doldur ve 'python rapor/rapor.py' çalıştır. Boş bırakılan alanlar raporda '…' olarak görünür. sure: saniye, basari: Evet/Hayır, hata: sayı, memnuniyet: 1-5.",
+  "tarih": "",
+  "katilimcilar": [
+    {"kod": "K1", "profil": ""},
+    {"kod": "K2", "profil": ""},
+    {"kod": "K3", "profil": ""}
+  ],
+  "sonuclar": {
+    "K1": {"G1": {"sure": "", "basari": "", "hata": ""}, "G2": {"sure": "", "basari": "", "hata": ""}, "G3": {"sure": "", "basari": "", "hata": ""}, "memnuniyet": "", "yorum": ""},
+    "K2": {"G1": {"sure": "", "basari": "", "hata": ""}, "G2": {"sure": "", "basari": "", "hata": ""}, "G3": {"sure": "", "basari": "", "hata": ""}, "memnuniyet": "", "yorum": ""},
+    "K3": {"G1": {"sure": "", "basari": "", "hata": ""}, "G2": {"sure": "", "basari": "", "hata": ""}, "G3": {"sure": "", "basari": "", "hata": ""}, "memnuniyet": "", "yorum": ""}
+  },
+  "bulgular": [
+    {"bulgu": "", "iyilestirme": ""},
+    {"bulgu": "", "iyilestirme": ""}
+  ]
+}

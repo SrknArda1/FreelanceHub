@@ -1,0 +1,64 @@
+erDiagram
+KULLANICILAR ||--o{ PROJELER : "freelancer_id"
+KULLANICILAR ||--o{ PROJELER : "musteri_id"
+PROJELER ||--o{ TESLIMLER : "proje_id"
+PROJELER ||--o{ REVIZYON_TALEPLERI : "proje_id"
+TESLIMLER ||--o{ REVIZYON_TALEPLERI : "teslim_id"
+KULLANICILAR ||--o{ REVIZYON_TALEPLERI : "musteri_id"
+PROJELER ||--|{ ODEME_KALEMLERI : "proje_id"
+ODEME_KALEMLERI ||--o{ ODEMELER : "kalem_id"
+KULLANICILAR {
+  int id PK
+  varchar ad
+  varchar eposta UK
+  varchar sifre_hash
+  enum rol
+  varchar telefon
+  varchar firma
+}
+PROJELER {
+  int id PK
+  int freelancer_id FK
+  int musteri_id FK
+  varchar ad
+  decimal butce
+  date teslim_tarihi
+  tinyint revizyon_hakki
+  tinyint kalan_hak
+  enum durum
+}
+TESLIMLER {
+  int id PK
+  int proje_id FK
+  int surum_no
+  varchar aciklama
+  varchar dosya_adi
+  datetime tarih
+}
+REVIZYON_TALEPLERI {
+  int id PK
+  int proje_id FK
+  int teslim_id FK
+  int musteri_id FK
+  varchar baslik
+  text aciklama
+  enum oncelik
+  enum durum
+  bool ucretli
+  datetime tarih
+}
+ODEME_KALEMLERI {
+  int id PK
+  int proje_id FK
+  enum tur
+  decimal tutar
+  decimal odenen
+  enum durum
+  date vade
+}
+ODEMELER {
+  int id PK
+  int kalem_id FK
+  decimal tutar
+  date tarih
+}

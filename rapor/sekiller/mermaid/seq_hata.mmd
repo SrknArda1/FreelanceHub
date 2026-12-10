@@ -1,0 +1,27 @@
+sequenceDiagram
+autonumber
+actor M as Müşteri
+participant UI as Arayüz (E4)
+participant K as TalepKontrol
+participant P as :Proje
+participant D as Veri Deposu
+M->>UI: gönder(başlık, açıklama, öncelik)
+UI->>K: talepGonder(form)
+K->>K: dogrula(form)
+alt alanlar geçersiz (boş başlık / açıklama < 20 karakter)
+    K-->>UI: hata(alan, mesaj)
+    UI-->>M: alanın altında uyarı gösterir
+else kalan hak = 0
+    K->>P: kalanHakVarMi()
+    P-->>K: false
+    K-->>UI: hakBitti(ekUcret = 600 TL)
+    UI-->>M: "Revizyon hakkınız bitti" + 600 TL teklif
+    opt müşteri teklifi kabul ederse
+        M->>UI: teklifiKabulEt()
+        UI->>K: ucretliTalepOlustur(form)
+        K->>D: talepKaydet(talep, "Ücretli")
+        K->>D: odemeKalemiEkle(proje, 600 TL)
+        K-->>UI: basarili(talepNo)
+        UI-->>M: "Ücretli revizyon talebiniz alındı"
+    end
+end

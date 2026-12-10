@@ -1,0 +1,20 @@
+sequenceDiagram
+autonumber
+actor M as Müşteri
+participant UI as Arayüz (E3/E4)
+participant K as TalepKontrol
+participant P as :Proje
+participant D as Veri Deposu
+participant B as Bildirim
+M->>UI: "Revizyon İste"ye basar
+UI-->>M: revizyon formunu gösterir (E4)
+M->>UI: gönder(başlık, açıklama, öncelik)
+UI->>K: talepGonder(form)
+K->>K: dogrula(form)
+K->>P: kalanHakVarMi()
+P-->>K: true (2 hak kaldı)
+K->>D: talepKaydet(talep, "Bekliyor")
+K->>P: hakDus()
+K->>B: bildir(freelancer, talepNo)
+K-->>UI: basarili(talepNo)
+UI-->>M: "Talebiniz alındı: R-1026"

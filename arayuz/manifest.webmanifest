@@ -1,0 +1,16 @@
+{
+  "name": "FreelanceHub — Proje ve Revizyon Takibi",
+  "short_name": "FreelanceHub",
+  "description": "Freelance proje, revizyon hakkı ve ödeme takibi (prototip)",
+  "lang": "tr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F4F6F9",
+  "theme_color": "#1F3B5C",
+  "icons": [
+    { "src": "img/ikon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "img/ikon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "img/ikon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

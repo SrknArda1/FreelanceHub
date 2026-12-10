@@ -1,0 +1,74 @@
+classDiagram
+direction TB
+class Kullanici {
+  <<abstract>>
+  #id : int
+  #ad : string
+  #eposta : string
+  #sifreHash : string
+  +girisYap(eposta, sifre) bool
+  +cikisYap() void
+}
+class Freelancer {
+  -unvan : string
+  -iban : string
+  +projeOlustur(bilgi) Proje
+  +teslimYukle(proje, dosya) Teslim
+  +odemeKaydet(kalem, tutar) Odeme
+}
+class Musteri {
+  -firma : string
+  -telefon : string
+  +revizyonTalepEt(teslim, form) RevizyonTalebi
+}
+class Proje {
+  -id : int
+  -ad : string
+  -butce : decimal
+  -teslimTarihi : date
+  -revizyonHakki : int
+  -kalanHak : int
+  -durum : string
+  +kalanHakVarMi() bool
+  +hakDus() void
+  +kalanBorc() decimal
+}
+class Teslim {
+  -id : int
+  -surumNo : int
+  -aciklama : string
+  -dosyaAdi : string
+  -tarih : datetime
+}
+class RevizyonTalebi {
+  -id : int
+  -baslik : string
+  -aciklama : string
+  -oncelik : string
+  -durum : string
+  -ucretli : bool
+  +dogrula() bool
+}
+class OdemeKalemi {
+  -id : int
+  -tur : string
+  -tutar : decimal
+  -odenen : decimal
+  -durum : string
+  +odemeEkle(tutar) void
+}
+class Odeme {
+  -id : int
+  -tutar : decimal
+  -tarih : date
+}
+Kullanici <|-- Freelancer
+Kullanici <|-- Musteri
+Freelancer "1" --> "0..*" Proje : yönetir
+Musteri "1" --> "1..*" Proje : sahibidir
+Proje "1" *-- "0..*" Teslim : içerir
+Proje "1" *-- "0..*" RevizyonTalebi : içerir
+Teslim "1" --> "0..*" RevizyonTalebi : hakkında
+Musteri "1" --> "0..*" RevizyonTalebi : gönderir
+Proje "1" *-- "1..*" OdemeKalemi : içerir
+OdemeKalemi "1" *-- "0..*" Odeme : karşılanır

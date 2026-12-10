@@ -1,0 +1,8 @@
+# Python
+__pycache__/
+*.pyc
+
+# İşletim sistemi dosyaları
+Thumbs.db
+desktop.ini
+.DS_Store

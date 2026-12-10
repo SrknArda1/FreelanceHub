@@ -1,0 +1,12 @@
+digraph A { graph [fontname="DejaVu Sans", bgcolor="white", pad=0.2]; node [fontname="DejaVu Sans", fontsize=11]; edge [fontname="DejaVu Sans", fontsize=9, color="#444444"]; rankdir=LR; compound=true; nodesep=0.35; ranksep=0.7;
+node [shape=box, style="filled,rounded", fillcolor="#EAF1F8", color="#2E6DA4"];
+subgraph cluster_p { label=<<B>Prototip (bu ödev)</B><BR/>istemci tarafı tek sayfa uygulama + PWA>; style="rounded,dashed"; color="#888888"; fontsize=11;
+  P1 [label="index.html\n(6 ekran)"]; P2 [label="js/app.js\n(gezinme, doğrulama,\nUC1 mantığı)"]; P3 [label="js/veri.js\n(örnek veri)"];
+  P4 [label="localStorage\n(talep ve hak durumu)", fillcolor="#E3FAF6", color="#2F5E5A"]; P5 [label="sw.js\n(internetsiz önbellek)", fillcolor="#FDEBC8", color="#C8702A"];
+  P1 -> P2; P2 -> P3; P2 -> P4; P1 -> P5 [style=dashed]; }
+subgraph cluster_h { label=<<B>Hedef sürüm</B><BR/>3 katmanlı istemci–sunucu>; style="rounded,dashed"; color="#888888"; fontsize=11;
+  H1 [label="Sunum katmanı\nPWA (aynı arayüz)"]; H2 [label="İş mantığı katmanı\nREST API (Laravel)"]; H3 [label="Veri katmanı\nMySQL", shape=cylinder, fillcolor="#E3FAF6", color="#2F5E5A"];
+  H4 [label="E-posta servisi\n(SMTP)", fillcolor="#FDEBC8", color="#C8702A"];
+  H1 -> H2 [label="HTTPS / JSON"]; H2 -> H3 [label="SQL"]; H2 -> H4 [label="bildirim"]; }
+P5 -> H1 [ltail=cluster_p, lhead=cluster_h, label="geçiş", style=bold, color="#1F3B5C"];
+}

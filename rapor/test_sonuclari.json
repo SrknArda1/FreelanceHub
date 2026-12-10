@@ -1,0 +1,53 @@
+{
+ "tarih": "2026-12-10T16:01:03.732Z",
+ "sonuc": [
+  {
+   "id": "T1",
+   "beklenen": "Talep kaydedilir, kalan hak 2→1",
+   "gercek": "Talep R-1026 \"Bekliyor\", kalan hak 1",
+   "gecti": true
+  },
+  {
+   "id": "T2",
+   "beklenen": "\"Başlık boş bırakılamaz.\" uyarısı, talep kaydedilmez",
+   "gercek": "Uyarı: \"Başlık boş bırakılamaz.\", kayıt: 5 talep",
+   "gecti": true
+  },
+  {
+   "id": "T3",
+   "beklenen": "19 karakter reddedilir, 20 karakter kabul edilir",
+   "gercek": "19: \"Açıklama en az 20 karakter olmalı (şu an 19).\" · 20: kabul edildi",
+   "gecti": true
+  },
+  {
+   "id": "T4",
+   "beklenen": "\"Revizyon hakkınız bitti\" + 600 TL teklif, talep kaydedilmez",
+   "gercek": "\"Revizyon hakkınız bitti\", teklif: 600 TL, kayıt: 5 talep",
+   "gecti": true
+  },
+  {
+   "id": "T5",
+   "beklenen": "Talep \"Ücretli\" kaydedilir, 600 TL ödeme kalemi eklenir",
+   "gercek": "R-1026 ücretli=true, kalem: Ek revizyon (R-1026) 600 TL",
+   "gecti": true
+  },
+  {
+   "id": "T6",
+   "beklenen": "Dünkü tarih reddedilir, bugünkü tarih kabul edilir; 2 ödeme kalemi oluşur",
+   "gercek": "dün: \"Teslim tarihi bugünden önce olamaz.\" · bugün: proje oluştu, 2 kalem",
+   "gecti": true
+  },
+  {
+   "id": "T7",
+   "beklenen": "6.001 TL reddedilir, 6.000 TL kabul edilir ve kalem \"Ödendi\" olur",
+   "gercek": "6.001: \"Tutar kalan borçtan (6.000 TL) fazla olamaz.\" · 6.000: ödenen 6000 TL",
+   "gecti": true
+  },
+  {
+   "id": "T8",
+   "beklenen": "Müşteri yalnız kendi 2 projesini görür, filtre çalışır, başka projeye erişim engellenir",
+   "gercek": "liste: 2, \"menü\" + \"Aktif\": 1, proje/3: \"Bu sayfayı görme yetkiniz yok\"",
+   "gecti": true
+  }
+ ]
+}

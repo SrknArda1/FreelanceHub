@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1F3B5C">
+  <meta name="description" content="FreelanceHub — freelance proje ve revizyon takip sistemi (prototip)">
+  <title>FreelanceHub</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="img/ikon-192.png">
+  <link rel="apple-touch-icon" href="img/ikon-192.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Üst çubuk: başlık, geri düğmesi ve giriş yapan kullanıcı -->
+  <header class="ust">
+    <button class="geri" id="geriBtn" type="button" aria-label="Geri" hidden>&#8592;</button>
+    <div class="ust-baslik">
+      <span class="logo" aria-hidden="true">FH</span>
+      <h1 id="ekranBasligi">FreelanceHub</h1>
+    </div>
+    <span class="kullanici" id="kullaniciAdi"></span>
+  </header>
+
+  <!-- Ekranlar bu alana JavaScript ile çizilir (js/app.js) -->
+  <main id="ekran" tabindex="-1"></main>
+
+  <!-- Alt menü: giriş yaptıktan sonra görünür -->
+  <nav class="alt-menu" id="altMenu" hidden aria-label="Ana menü"></nav>
+
+  <!-- Kısa bilgi mesajları -->
+  <div class="bildirim-kutu" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="js/veri.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
