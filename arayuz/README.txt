@@ -15,7 +15,9 @@ Tarayıcı menüsündeki "Uygulamayı yükle / Ana ekrana ekle" ile kurulur; son
 GİRİŞ
 Prototipte şifre yoktur. Giriş ekranında rol seçilir:
 - Freelancer: Serkan Arda Bölükbaş
-- Müşteri: Ayşe Kaya (Köşe Kafe) veya Mehmet Demir (Demir Yapı)
+- Müşteri: Ayşe Kaya (Köşe Kafe), Mehmet Demir (Demir Yapı), Zeynep Arslan
+  (Arslan Diş Kliniği), Emre Yıldız (Yıldız Oto Servis) veya Elif Şahin (Şahin Butik).
+  Demo senaryosu Ayşe Kaya ile yapılır.
 Değişiklikler tarayıcıda (localStorage) saklanır. Giriş ekranındaki
 "Demo verisini sıfırla" düğmesi örnek veriyi ilk haline döndürür.
 

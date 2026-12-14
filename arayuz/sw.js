@@ -1,5 +1,5 @@
 // FreelanceHub service worker: bütün dosyaları önbelleğe alır, internet yokken önbellekten açar (İOG5)
-const SURUM = "freelancehub-v3";
+const SURUM = "freelancehub-v4";
 const DOSYALAR = [
   "./", "./index.html", "./css/style.css", "./js/veri.js", "./js/app.js",
   "./manifest.webmanifest", "./img/ikon-192.png", "./img/ikon-512.png"

@@ -7,7 +7,7 @@
   "use strict";
 
   // ------------------------------------------------------------ veri ve oturum
-  const VERI_ANAHTARI = "freelancehub_veri_v2";
+  const VERI_ANAHTARI = "freelancehub_veri_v3";
   const OTURUM_ANAHTARI = "freelancehub_oturum_v1";
 
   function kopya(nesne) {
